@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>补贴订单台账</title>
+<link rel="stylesheet" href="../assets/version-scope.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5fc;color:#243449;font:14px/1.6 "Microsoft YaHei",sans-serif}a{color:#156bbb;text-decoration:none}button,input{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:#3567de;color:white}.top a{color:white}.top nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:calc(100vh - 60px)}aside{background:white;padding:18px 0}aside a,aside strong{display:block;padding:10px 20px}.current{background:#137ddd;color:white}main{padding:20px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:20px}.panel{margin-top:14px;background:white;padding:16px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.toolbar input{min-height:38px;border:1px solid #cddbea;border-radius:6px;padding:6px 10px;max-width:100%}.scroll{overflow:auto}table{width:100%;min-width:660px;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #e3ebf3}th{background:#f4f7fa}.button{border:0;background:#1679d8;color:white;border-radius:6px;padding:8px 14px;min-height:38px}.quiet{background:#eaf3fc;color:#175c9b}.drawer{margin:0 0 0 auto;width:min(760px,100vw);max-width:100vw;height:100dvh;max-height:none;border:0;padding:0;color:inherit}.drawer::backdrop{background:#17243485}.drawer header{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid #e3ebf3;z-index:1}.drawer-body{padding:20px}.details{border:1px solid #e3ebf3;border-radius:8px;padding:16px}.details dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.details dt{color:#506478}.details dd{margin:2px 0 0;overflow-wrap:anywhere}.proof{padding-top:16px;border-top:1px solid #e3ebf3}.proof img{display:block;width:156px;height:126px;object-fit:contain;background:#f2f6fa}.proof-preview{padding:0;border:1px solid #e3ebf3;border-radius:6px;overflow:hidden}.proof button,.proof p{margin:6px 0}.muted{color:#506478}.error{color:#a82926}#preview{max-width:92vw;border:0;border-radius:8px}#preview img{display:block;max-width:80vw;max-height:72vh;margin:10px auto}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1769be;outline-offset:2px}@media(max-width:700px){.layout{grid-template-columns:1fr}aside{display:none}.details dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.top{min-height:58px;background:linear-gradient(110deg,#678af2,#395feb)}.top strong{font-size:17px;font-style:italic}.top select{max-width:100%;font:inherit}.layout{grid-template-columns:clamp(154px,10.8vw,205px) minmax(0,1fr)}aside{padding:14px 0}.side-item,.side-main,.side-group a,.side-group span{display:flex;min-height:46px;align-items:center;gap:12px;padding:8px 18px;color:#4b5665}.side-main{color:#235dd0;font-weight:600}.side-main span:last-child{margin-left:auto}.side-group{background:#f0f3f7}.side-group a,.side-group span{padding-left:38px}.side-group a.current{color:#fff;background:#087cec}.side-icon{width:18px;display:inline-grid;place-items:center}.breadcrumb{color:#53667b;font-size:14px}.breadcrumb h1{font-size:inherit;display:inline;font-weight:500}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2.3vw,40px);margin:24px auto 20px;width:86%}.metric{position:relative;display:grid;gap:5px;text-align:left;min-width:0;min-height:96px;padding:13px 16px;border-radius:5px;border:1px solid #809dfa;background:#e0e9ff;color:#264fc2}.metric[aria-pressed=true]{background:linear-gradient(125deg,#637ce8,#3e61d6);color:white}.metric strong{font-size:28px;line-height:1.2}.metric svg{position:absolute;width:37px;right:12px;bottom:13px;opacity:.24}.ledger-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:18px 20px}.ledger-filters label,.date-range{display:flex;align-items:center;gap:8px;min-width:0}.ledger-filters label>span,.date-range legend{white-space:nowrap}.ledger-filters input,.ledger-filters select,.paging select,.paging input{font:inherit;min-width:0;border:1px solid #dce3ee;background:white;color:inherit;border-radius:5px;padding:6px 8px}.ledger-filters input,.ledger-filters select{width:100%}.date-range{margin:0;padding:0;border:0}.date-range legend{float:left;margin:0 8px 0 0;padding:0}.ledger-actions{grid-column:1/-1;display:flex;gap:9px;justify-content:flex-end}.button:disabled{cursor:default;opacity:.55}.orders-table{min-width:1120px}.orders-table th{white-space:nowrap}.orders-table td{height:59px;background:#fff}.orders-table td:nth-child(n+2):nth-child(-n+9){white-space:nowrap}.orders-table tr:hover td,.orders-table tr:has(input:checked) td{background:#eaf3ff}.orders-table tr>*:last-child{position:sticky;right:0;box-shadow:-4px 0 8px #2538580d;white-space:nowrap}.order-action{padding:3px 5px;color:#176fc2;background:none;border:0}.paging{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}.paging input{width:58px}.drawer-actions{display:flex;gap:8px;align-items:center}
+.proof-heading{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.proof-heading .button{min-height:32px;margin:0;padding:4px 12px}
+.ledger-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.iteration-trigger{background:#b84a08;font-weight:700}
+.iteration-trigger:hover{background:#963a05}
+.iteration-dialog{width:min(560px,calc(100% - 32px));padding:24px;border:1px solid #d8e2ee;border-radius:12px;color:inherit}
+.iteration-dialog::backdrop{background:#14283d80}
+.iteration-dialog h2{margin:0 0 16px;font-size:19px;color:#9a400b}
+.iteration-dialog p{color:#344e69}
+.iteration-dialog form{text-align:right;margin-top:18px}
+@media(max-width:1250px){.ledger-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{width:100%;gap:10px}.metric svg{width:28px}}
+@media(max-width:960px){.ledger-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.top{position:static;align-items:flex-start;flex-direction:column}main{padding:12px}.ledger-filters label{display:grid}.metric{padding:8px}.metric strong{font-size:23px}.metric svg{display:none}.date-range legend{float:none}.drawer header{flex-wrap:wrap}}
+</style>
+<header class="top"><strong>合肥市电气焊安全监管服务平台</strong><nav aria-label="平台导航"><button class="scope-trigger" type="button" aria-haspopup="dialog">版本需求范围</button><a href="mini-workbench.html">小程序入口</a><a href="../device-management.html">设备管理</a><label>演示角色 <select id="installationRole"><option value="admin" selected>超级管理员（实施人员）</option><option value="viewer">普通用户</option></select></label></nav></header>
+<div class="layout">
+<aside aria-label="管理导航">
+ <a class="side-item" href="enterprise-management.html"><span class="side-icon" aria-hidden="true">▣</span>单位管理</a>
+ <span class="side-item"><span class="side-icon" aria-hidden="true">♙</span>焊工管理</span>
+ <a class="side-main" href="installation-management.html"><span class="side-icon" aria-hidden="true">▤</span>安装管理<span aria-hidden="true">⌃</span></a>
+ <div class="side-group"><span>安装工管理</span><span>安装站管理</span><span>安装进度管理</span><a class="current" href="installation-management.html" aria-current="page">补贴订单台账</a><span>芯片下单台账</span><span>维修记录</span></div>
+ <a class="side-item" href="../device-management.html"><span class="side-icon" aria-hidden="true">▦</span>设备管理</a>
+ <span class="side-item"><span class="side-icon" aria-hidden="true">⚙</span>系统设置</span>
+ <span class="side-item"><span class="side-icon" aria-hidden="true">▥</span>运营管理</span>
+ <a class="side-item" href="ledger.html"><span class="side-icon" aria-hidden="true">△</span>预警统计</a>
+ <span class="side-item"><span class="side-icon" aria-hidden="true">▧</span>学习培训</span>
+</aside>
+<main>
+<div class="ledger-heading">
+ <div class="breadcrumb">安装管理 / <h1>补贴订单台账</h1></div>
+ <button class="button iteration-trigger" id="iterationTrigger" type="button" aria-haspopup="dialog" aria-controls="iterationDialog">版本迭代说明</button>
+</div>
+<section class="metrics" id="orderMetrics" aria-label="订单状态统计"></section>
+<form id="orderFilters" class="panel ledger-filters" aria-label="补贴订单筛选">
+ <label><span>订单号</span><input name="id" type="search" placeholder="请输入补贴订单号"></label>
+ <label><span>下单人姓名</span><input name="buyer" type="search" placeholder="请输入补贴申请人姓名"></label>
+ <label><span>下单人手机号</span><input name="phone" type="search" placeholder="请输入补贴申请人手机号"></label>
+ <label><span>下单企业</span><input name="company" type="search" placeholder="请输入补贴申请企业名称"></label>
+ <label><span>订单归属区域</span><select name="area"><option value="">请选择</option></select></label>
+ <fieldset class="date-range"><legend>下单申请时间</legend><input type="date" name="appliedStart" aria-label="下单申请时间起始日期"><span aria-hidden="true">–</span><input type="date" name="appliedEnd" aria-label="下单申请时间截止日期"></fieldset>
+ <label><span>安装编号</span><input name="code" type="search" placeholder="请输入安装编号"></label>
+ <label><span>安装站点名称</span><input name="station" type="search" placeholder="请输入安装站点名称"></label>
+ <label><span>设备编码</span><input name="device" type="search" placeholder="请输入设备编码"></label>
+ <label><span>芯片编码</span><input name="chip" type="search" placeholder="请输入芯片编码"></label>
+ <label><span>审核人</span><input name="reviewer" type="search" placeholder="请输入审核人姓名"></label>
+ <fieldset class="date-range"><legend>安装完成时间</legend><input type="date" name="completedStart" aria-label="安装完成时间起始日期"><span aria-hidden="true">–</span><input type="date" name="completedEnd" aria-label="安装完成时间截止日期"></fieldset>
+ <div class="ledger-actions"><button class="button" id="exportLedger" type="button">导出台账</button><button class="button" id="exportSelected" type="button" disabled>批量导出订单证明</button></div>
+</form>
+<section class="panel" aria-label="补贴订单列表">
+ <div class="scroll"><table class="orders-table"><thead><tr><th><input type="checkbox" id="selectOrders" aria-label="选择当前页订单"></th><th>订单号</th><th>安装编号</th><th>订单归属区域</th><th>下单企业/个体户</th><th>下单人姓名</th><th>下单人手机号</th><th>下单申请时间</th><th>申请通过时间</th><th>操作</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+ <div class="paging"><span id="orderCount" class="muted" role="status"></span><select id="pageSize" aria-label="每页条数"><option value="10">10条/页</option><option value="5">5条/页</option><option value="20">20条/页</option></select><button type="button" class="button quiet" id="previousPage" aria-label="上一页">‹</button><button type="button" class="button quiet" id="nextPage" aria-label="下一页">›</button><label>前往 <input type="number" id="orderPage" aria-label="页码" value="1" min="1"> 页</label></div>
+</section>
+</main></div>
+<dialog class="iteration-dialog" id="iterationDialog" aria-labelledby="iterationTitle">
+ <h2 id="iterationTitle">版本迭代说明</h2>
+ <p>补贴订单台账的「订单详情」中，在「安装确认单」标题右侧新增「上传确认单」按钮。仅超级管理员（实施人员）可见并使用，普通用户看不到该按钮。</p>
+ <form method="dialog"><button class="button quiet" autofocus>关闭</button></form>
+</dialog>
+<dialog class="drawer" id="orderDialog" aria-labelledby="orderTitle">
+<header><h2 id="orderTitle">订单详情</h2><div class="drawer-actions"><button class="button" id="drawerProof" type="button">下载订单证明</button><form method="dialog"><button class="button quiet" autofocus>关闭</button></form></div></header>
+<div class="drawer-body"><section class="details"><h3>安装基本信息</h3><dl id="orderFields"></dl>
+<section class="proof" aria-labelledby="proofTitle">
+<div class="proof-heading">
+ <h3 id="proofTitle">安装确认单</h3>
+ <button class="button" id="chooseProof" type="button" aria-describedby="proofUploadHint" hidden>上传确认单</button>
+</div>
+<p id="proofState" class="muted"></p>
+<button id="viewProof" class="proof-preview" type="button" aria-label="查看安装确认单大图" hidden><img id="proofImage" alt="安装确认单缩略图"></button>
+<input type="file" id="proofFile" accept="image/jpeg,image/png,image/webp" hidden>
+<p class="muted" id="proofUploadHint" hidden>支持 JPG、PNG、WebP，单张不超过 2 MB。重新上传将替换当前图片。</p><p id="proofFeedback" role="status"></p>
+</section></section></div>
+</dialog>
+<dialog id="preview" aria-labelledby="previewTitle"><h2 id="previewTitle">安装确认单预览</h2><img id="previewImage" alt="安装确认单大图"><form method="dialog"><button class="button quiet">关闭预览</button></form></dialog>
+<script>
+const orders=[
+ ['202612031516583490','202612031523124734','蜀山区','15:16:58','15:23:04','已完成',true,'WYH421113804'],
+ ['202612031516271040','202612031523324448','蜀山区','15:16:28','15:23:32','待安装'],
+ ['202612031359202357','202612031406359644','肥东县','13:59:21','14:06:35','已完成',false,'DEMO-003'],
+ ['202612031340024217','202612031408575125','瑶海区','13:40:02','14:08:57','已完成',false,'DEMO-004'],
+ ['202612031045006891','202612031100145096','长丰县','10:45:01','11:00:14','已完成',false,'DEMO-005'],
+ ['202612030951000001','202612031006000001','包河区','09:51:00','10:06:00','已完成',false,'DEMO-006'],
+ ['202612030942000001','—','蜀山区','09:42:00','','待预约'],
+ ['202612030935000001','—','肥东县','09:35:00','','待审核'],
+ ['202612030920000001','—','瑶海区','09:20:00','','审核未通过']
+].map(([id,code,district,applicationTime,reservationTime,status,sample=false,device='—'],index)=>{
+ const sequence=String(index+1).padStart(2,'0');
+ return {
+  id,code,area:'安徽省合肥市'+district,time:reservationTime?'2026-12-03 '+reservationTime:'—',status,sample,device,
+  company:'示例单位 '+sequence,buyer:'示例申请人 '+sequence,phone:'138****00'+sequence,
+  applied:'2026-12-03 '+applicationTime,approved:['待审核','审核未通过'].includes(status)?'—':'2026-12-03 '+applicationTime.slice(0,6)+'59',
+  completed:status==='已完成'?'2026-12-03 '+reservationTime:'—',station:reservationTime?'示例安装站 '+sequence:'—',
+  chip:status==='已完成'?'DEMO-CHIP-'+sequence:'—',reviewer:status==='待审核'?'—':'示例审核员'
+ };
+});
+const byId=id=>document.getElementById(id);
+byId('iterationTrigger').onclick=()=>byId('iterationDialog').showModal();
+const drawer=byId('orderDialog');
+const sessionPhotos=new Map();
+let currentOrder=null;
+let uploading=false;
+const sampleImage='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300"><rect width="420" height="300" fill="#e9f2f9"/><rect x="55" y="16" width="310" height="268" fill="white"/><text x="210" y="72" text-anchor="middle" font-size="22" fill="#334c63">安装确认单（示意）</text><path d="M85 110h250m-250 33h250m-250 33h250m-250 33h250m-250 33h250M170 110v132" stroke="#bacbd8"/></svg>');
+function storageKey(order){return 'v2115:installation-proof:'+order.id;}
+function proofFor(order){
+ if(sessionPhotos.has(order.id))return sessionPhotos.get(order.id);
+ try{const saved=localStorage.getItem(storageKey(order));if(saved)return saved;}catch{}
+ return order.sample?sampleImage:'';
+}
+const stages=[['已完成','安装完成订单'],['待安装','已预约未安装订单'],['待预约','审核通过待预约订单'],['待审核','待审核订单'],['审核未通过','审核未通过']];
+const filters=byId('orderFilters');
+const selectedOrders=new Set();
+let activeStage=stages[0][0];
+let page=1;
+let visibleOrders=[];
+let matchingOrders=[];
+for(const area of new Set(orders.map(order=>order.area)))filters.elements.area.add(new Option(area,area));
+for(const [status,label] of stages){
+ const card=document.createElement('button');
+ card.type='button';card.className='metric';card.dataset.status=status;
+ const title=document.createElement('span');
+ title.textContent=label;
+ const count=document.createElement('strong');
+ count.textContent=orders.filter(order=>order.status===status).length;
+ card.append(title,count);
+ card.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M8 4V2h8v2M8 9h8M8 13h8M8 17h5"/></svg>');
+ card.onclick=()=>{activeStage=status;resetPage();};
+ byId('orderMetrics').append(card);
+}
+const tableFields=['id','code','area','company','buyer','phone','applied','approved'];
+const textFields=['id','buyer','phone','company','code','station','device','chip','reviewer'];
+const dateFields=['applied','completed'];
+function resetPage(){
+ page=1;
+ selectedOrders.clear();
+ renderOrders();
+}
+function updateSelection(){
+ const checked=visibleOrders.filter(order=>selectedOrders.has(order.id)).length;
+ const selectAll=byId('selectOrders');
+ selectAll.checked=visibleOrders.length>0&&checked===visibleOrders.length;
+ selectAll.indeterminate=checked>0&&checked<visibleOrders.length;
+ selectAll.disabled=!visibleOrders.length;
+ byId('exportSelected').disabled=!selectedOrders.size;
+}
+function renderOrders(){
+ const criteria=Object.fromEntries(new FormData(filters));
+ matchingOrders=orders.filter(order=>{
+  if(order.status!==activeStage||(criteria.area&&order.area!==criteria.area))return false;
+  if(!textFields.every(key=>order[key].toLowerCase().includes(criteria[key].trim().toLowerCase())))return false;
+  return dateFields.every(key=>{
+   const start=criteria[key+'Start'], end=criteria[key+'End'], date=order[key].slice(0,10);
+   return !(start||end)||(date!=='—'&&(!start||date>=start)&&(!end||date<=end));
+  });
+ });
+ const size=Number(byId('pageSize').value);
+ const lastPage=Math.max(1,Math.ceil(matchingOrders.length/size));
+ page=Math.max(1,Math.min(lastPage,page));
+ visibleOrders=matchingOrders.slice((page-1)*size,page*size);
+ byId('orderCount').textContent='共 '+matchingOrders.length+' 条演示订单';
+ byId('orderPage').value=page;
+ byId('orderPage').max=lastPage;
+ byId('previousPage').disabled=page===1;
+ byId('nextPage').disabled=page===lastPage;
+ byId('exportLedger').disabled=!matchingOrders.length;
+ for(const card of byId('orderMetrics').children)card.setAttribute('aria-pressed',card.dataset.status===activeStage);
+ const body=byId('orderRows');
+ body.replaceChildren();
+ for(const order of visibleOrders){
+  const row=body.insertRow();
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';checkbox.checked=selectedOrders.has(order.id);
+  checkbox.setAttribute('aria-label','选择订单 '+order.id);
+  checkbox.onchange=()=>{if(checkbox.checked)selectedOrders.add(order.id);else selectedOrders.delete(order.id);updateSelection();};
+  row.insertCell().append(checkbox);
+  for(const key of tableFields)row.insertCell().textContent=order[key];
+  const actions=row.insertCell();
+  for(const [label,action] of [['订单详情',()=>openOrder(order)],['下载证明',()=>downloadOrders([order],'订单证明（演示）-'+order.id)]]){
+   const button=document.createElement('button');
+   button.className='order-action';button.type='button';button.textContent=label;button.onclick=action;actions.append(button);
+  }
+ }
+ if(!visibleOrders.length){
+  const cell=body.insertRow().insertCell();
+  cell.colSpan=10;cell.textContent='暂无匹配订单';
+ }
+ updateSelection();
+}
+function downloadOrders(result,name){
+ const headers=['订单号','安装编号','订单归属区域','下单企业/个体户','下单人姓名','下单人手机号','下单申请时间','申请通过时间','安装状态'];
+ const rows=result.map(order=>[...tableFields.map(key=>order[key]),order.status]);
+ const csv=[headers,...rows].map(row=>row.map(value=>'"'+value.replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download=name+'.csv';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+filters.onsubmit=event=>event.preventDefault();
+filters.oninput=resetPage;
+byId('pageSize').onchange=resetPage;
+byId('previousPage').onclick=()=>{page--;renderOrders();};
+byId('nextPage').onclick=()=>{page++;renderOrders();};
+byId('orderPage').onchange=event=>{page=Math.trunc(Number(event.target.value))||1;renderOrders();};
+byId('selectOrders').onchange=event=>{
+ for(const order of visibleOrders){
+  if(event.target.checked)selectedOrders.add(order.id);else selectedOrders.delete(order.id);
+ }
+ renderOrders();
+};
+byId('exportLedger').onclick=()=>downloadOrders(matchingOrders,'补贴订单台账（演示）');
+byId('exportSelected').onclick=()=>downloadOrders(orders.filter(order=>selectedOrders.has(order.id)),'批量订单证明（演示）');
+byId('drawerProof').onclick=()=>downloadOrders([currentOrder],'订单证明（演示）-'+currentOrder.id);
+
+const canUploadProof=()=>byId('installationRole').value==='admin';
+function renderProof(){
+ byId('chooseProof').hidden=!canUploadProof();
+ byId('proofUploadHint').hidden=!canUploadProof();
+ const image=proofFor(currentOrder);
+ byId('proofState').textContent=image?'已上传':'未上传';
+ byId('viewProof').hidden=!image;
+ if(image)byId('proofImage').src=image;else byId('proofImage').removeAttribute('src');
+}
+function openOrder(order){
+ currentOrder=order;
+ const fields=byId('orderFields');fields.replaceChildren();
+ for(const [label,value] of [['订单号',order.id],['安装编号',order.code],['所属区域',order.area],['预约安装时间',order.time],['安装状态',order.status],['安装设备编码',order.device]]){
+  const item=document.createElement('div'), term=document.createElement('dt'), detail=document.createElement('dd');
+  term.textContent=label;detail.textContent=value;item.append(term,detail);fields.append(item);
+ }
+ byId('proofFeedback').textContent='';
+ renderProof();drawer.showModal();
+}
+byId('installationRole').onchange=()=>{if(drawer.open)renderProof();};
+byId('viewProof').onclick=()=>{
+ byId('previewImage').src=proofFor(currentOrder);
+ byId('preview').showModal();
+};
+byId('chooseProof').onclick=()=>{if(canUploadProof())byId('proofFile').click();};
+byId('proofFile').onchange=async event=>{
+ const input=event.currentTarget, file=input.files[0], order=currentOrder;
+ input.value='';
+ if(!file||!order||uploading||!canUploadProof())return;
+ const feedback=byId('proofFeedback');
+ feedback.className='';
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024){
+  feedback.className='error';feedback.textContent='请选择不超过 2 MB 的 JPG、PNG 或 WebP 图片。';return;
+ }
+ uploading=true;
+ byId('chooseProof').disabled=true;
+ try{
+  const url=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(reader.error);
+   reader.readAsDataURL(file);
+  });
+  const image=new Image();image.src=url;await image.decode();
+  if(!canUploadProof())return;
+  const replacing=Boolean(proofFor(order));
+  let persisted=true;
+  try{localStorage.setItem(storageKey(order),url);}catch{persisted=false;}
+  sessionPhotos.set(order.id,url);
+  if(currentOrder===order){
+   renderProof();
+   feedback.textContent=(replacing?'安装确认单已替换。':'安装确认单已上传。')+(persisted?'':'浏览器无法保存，图片仅在本次页面会话中可用。');
+  }
+  renderOrders();
+ }catch{
+  if(currentOrder===order){feedback.className='error';feedback.textContent='无法读取这张图片，请重新选择。';}
+ }finally{uploading=false;byId('chooseProof').disabled=false;}
+};
+renderOrders();
+</script>
+<script src="../assets/version-scope.js"></script>
+</html>

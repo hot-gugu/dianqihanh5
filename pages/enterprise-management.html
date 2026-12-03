@@ -13,7 +13,7 @@
   header strong{font-style:italic;font-weight:800}
   .crumb span{color:#687b8c;margin-left:5px}
   .filters{padding:20px 26px;row-gap:16px}
-  .filters .actions{grid-column:3 / -1}.credit-search{grid-column:1 / 3;display:flex;align-items:end;gap:8px}.credit-search label{flex:1}.credit-search button{min-height:36px;white-space:nowrap}@media(max-width:1100px){.credit-search,.filters .actions{grid-column:1 / -1}}
+  .filters .actions{grid-column:auto}.credit-search{display:flex;align-items:end;min-width:0}.credit-search label{flex:1}
   .page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .page-heading .crumb{margin:0}
   .iteration-trigger{background:#b84a08;border-color:#b84a08;font-weight:700;padding:9px 16px}
@@ -39,7 +39,7 @@ body > header{position:sticky;top:0;z-index:25}.mini-entry{display:inline-flex!i
   <aside aria-label="管理导航">
     <span class="group">单位管理</span>
     <div class="sub"><span class="current" aria-current="page">单位管理列表</span><span>重点场所管理</span><span>重点场所扫码记录</span><span>单位安全负责人审核</span><span>重点场所管理员审核</span><span>施工项目管理</span></div>
-    <span>焊工管理</span><span>安装管理</span><a href="../device-management.html">设备管理</a><span>系统设置</span><span>运营管理</span><details class="warning-nav"><summary class="">预警统计</summary><a class="" href="analytics.html">统计分析</a><a class="" href="ledger.html">预警台账</a></details><span>学习培训</span>
+    <span>焊工管理</span><a href="installation-management.html">安装管理</a><a href="../device-management.html">设备管理</a><span>系统设置</span><span>运营管理</span><details class="warning-nav"><summary class="">预警统计</summary><a class="" href="analytics.html">统计分析</a><a class="" href="ledger.html">预警台账</a></details><span>学习培训</span>
   </aside>
   <main>
     <div class="page-heading">
@@ -49,21 +49,18 @@ body > header{position:sticky;top:0;z-index:25}.mini-entry{display:inline-flex!i
     <section class="panel filters" aria-label="单位筛选">
       <label class="field">单位名称<input data-key="name" placeholder="请选择所属单位"></label>
       <label class="field">所属区域<select data-key="area"><option value="">请选择所属区域</option></select></label>
-      <label class="field">所属领域<select data-key="industry"><option value="">请选择所属领域</option></select></label>
-      <label class="field">生产状态<select data-key="status"><option value="">请选择生产状态</option></select></label>
-      <label class="field">是否焊接单位<select data-key="welding"><option value="">请选择是否焊接单位</option><option>是</option><option>否</option></select></label>
       <label class="field">安全负责人姓名<input data-key="lead" placeholder="请输入安全负责人姓名"></label>
       <label class="field">安全负责人联系方式<input data-key="phone" placeholder="请输入联系方式"></label>
       <label class="field">单位类型<select data-key="type"><option value="">请选择单位类型</option><option>个人</option><option>项目</option><option>企业</option></select></label>
-      <form id="creditSearch" class="credit-search" role="search" aria-label="按统一社会信用代码搜索">
-  <label class="field">统一社会信用代码<input id="creditCode" type="search" placeholder="请输入统一社会信用代码"></label>
-  <button type="submit">搜索</button>
+      <form id="creditSearch" class="credit-search" role="search" aria-label="按统一社会信用代码/身份证搜索">
+  <label class="field">统一社会信用代码/身份证<input id="creditCode" type="search" placeholder="请输入统一社会信用代码或身份证号"></label>
 </form>
+      <label class="field installed-filter">是否已安装设备<select data-key="installed"><option value="">请选择</option><option>是</option><option>否</option></select></label>
       <div class="actions"><button disabled>批量导入</button><button id="export">表格导出</button><button disabled>新建</button></div>
     </section>
     <section class="panel" aria-label="单位列表">
       <div class="table-scroll"><table>
-        <thead><tr><th>单位类型</th><th>单位名称</th><th>统一社会信用代码</th><th>所属区域</th><th>单位地址</th><th>是否焊接单位</th><th>是否流动作业</th><th>安全负责人姓名</th><th>安全负责人联系方式</th><th>是否已安装设备</th><th>安装数量</th><th>操作</th></tr></thead>
+        <thead><tr><th>单位类型</th><th>单位名称</th><th>统一社会信用代码</th><th>所属区域</th><th>单位地址</th><th>是否焊接单位</th><th>是否流动作业</th><th>安全负责人姓名</th><th>安全负责人联系方式</th><th>安装数量</th><th>操作</th></tr></thead>
         <tbody id="companies"></tbody>
       </table></div>
       <p class="total" id="total" aria-live="polite"></p>
@@ -73,23 +70,25 @@ body > header{position:sticky;top:0;z-index:25}.mini-entry{display:inline-flex!i
 <dialog class="iteration-dialog" id="iterationDialog" aria-labelledby="iterationTitle">
   <h2 id="iterationTitle">迭代需求说明</h2>
   <ol>
-    <li>左侧导航“企业管理”改为“单位管理”，页面中原有的“企业”相关名称统一改为“单位”。</li>
-    <li>单位管理列表新增“单位类型”“是否已安装设备”“安装数量”三个字段，CSV 导出包含新增字段。</li>
-    <li>筛选区新增“单位类型”筛选项。</li>
+    <li>左侧导航及页面内的「企业管理」相关名称统一调整为「单位管理」。</li>
+    <li>单位类型放在列表第一列，列表显示安装数量。CSV 导出包含单位类型和安装数量。</li>
+    <li>「是否已安装设备」从列表移至筛选区，可按「是／否」筛选。「单位类型」支持按个人、项目、企业筛选。</li>
+    <li>筛选区新增「统一社会信用代码/身份证」输入框，输入时自动筛选。</li>
+    <li>移除「所属领域」「生产状态」「是否焊接单位」三个筛选项。桌面端筛选区排为两行，操作按钮在第二行右侧。</li>
   </ol>
   <form method="dialog"><button autofocus>关闭</button></form>
 </dialog>
 <script>
   const iterationDialog=document.querySelector('#iterationDialog');
   document.querySelector('#iterationTrigger').addEventListener('click',()=>iterationDialog.showModal());
-  const columns=['type','name','code','area','address','welding','mobile','lead','phone','installed','quantity'];
+  const columns=['type','name','code','area','address','welding','mobile','lead','phone','quantity'];
   const areas=['庐阳区三孝口街道','包河区常青街道','肥东县肥东经济开发区','肥西县上派镇','长丰县双墩镇','肥西县桃花镇'];
   const companies=Array.from({length:10},(_,index)=>{
     const n=String(index+1).padStart(2,'0');
     const quantity=index%4===0?0:index+1;
     return {name:'示例单位 '+n,code:'DEMO-'+n,area:'安徽省合肥市'+areas[index%areas.length],
       address:'—',welding:index===9?'否':'是',mobile:index===8?'是':'否',lead:'示例负责人 '+n,
-      phone:'未登记',industry:index%2?'建筑领域':'工矿领域',status:index===9?'停产':'生产中',
+      phone:'未登记',
       type:['个人','项目','企业'][index%3],installed:quantity>0?'是':'否',quantity};
   });
   const controls=[...document.querySelectorAll('[data-key]')];
@@ -136,8 +135,8 @@ body > header{position:sticky;top:0;z-index:25}.mini-entry{display:inline-flex!i
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
-  document.querySelector('#creditSearch').addEventListener('submit',event=>{
-    event.preventDefault();
+  document.querySelector('#creditSearch').addEventListener('submit',event=>event.preventDefault());
+  document.querySelector('#creditCode').addEventListener('input',()=>{
     creditQuery=document.querySelector('#creditCode').value.trim().toUpperCase();
     render();
   });

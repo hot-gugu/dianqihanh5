@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>电焊作业小程序原型</title>
-<link rel="stylesheet" href="../assets/station-map/leaflet.css">
-<script defer src="../assets/station-map/leaflet.js"></script>
-<script defer src="../assets/station-map/street-boundaries.js"></script>
-<script defer src="../assets/station-map/station-boundaries.js"></script>
+<link rel="stylesheet" href="../_data/leaflet/leaflet.css">
+<script defer src="../_data/leaflet/leaflet.js"></script>
+<script defer src="../_data/street-boundaries.js"></script>
+<script defer src="../_data/station-boundaries.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e7edf2;color:#193047;font:15px/1.55 "Microsoft YaHei",sans-serif}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #277bc3;outline-offset:3px}.app{max-width:480px;min-height:100dvh;margin:auto;background:#f4f7f9;padding:20px 16px 115px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px;margin-bottom:10px}.card{background:white;border:1px solid #dce5eb;border-radius:12px;padding:14px;margin-bottom:12px}.identity{display:flex;justify-content:space-between;gap:8px;align-items:center}.muted{color:#526679;font-size:13px}.action{background:#dff2ed;color:#075d4b;border:0;border-radius:8px;padding:9px}.tools{display:flex;flex-wrap:wrap;gap:8px}.notice{background:#fff2d9;color:#723c0a}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:white;border-top:1px solid #dae5ea;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.nav button{border:0;background:white;color:#34516a;min-height:48px;border-radius:10px}.nav button[aria-current]{background:#edf4f8;font-weight:bold}.nav .scan{background:#08735d;color:white;font-weight:bold}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters input{grid-column:1/-1}.filters input,.filters select{width:100%;padding:9px;border:1px solid #bacbd8;border-radius:7px;background:white;color:inherit}.map{position:relative;height:188px;margin:10px 0;background:#e1eee3;border-radius:9px;overflow:hidden}.map svg{position:absolute;width:100%;height:100%;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border:2px solid white;border-radius:50%;background:#08735d;color:white}.pin.active{background:#a34313}.station{display:block;text-align:left;width:100%;color:inherit}.station.active{border-color:#08735d;background:#f0fbf7}.status{float:right;color:#076555;font-size:12px}.count{margin:10px 0}dialog{border:0;border-radius:12px;width:min(360px,90vw);padding:20px}dialog::backdrop{background:#12263e80}dialog p{margin:12px 0}
 .nav{box-shadow:0 -3px 18px #19304712;align-items:center}.nav button[aria-current]{background:transparent;color:#a84213}.nav .scan{background:#bd490e;border-radius:999px}.app:has(#sites:not([hidden])){padding-top:0}.map-stage{position:relative;margin:0 -16px;background:#e1eee3;padding-top:108px}.map-stage .filters{position:absolute;z-index:1;top:12px;left:14px;right:14px}.map-stage .filters input{grid-row:1;border-radius:999px}.map-stage .filters select{border-radius:999px}.map-stage .map{height:clamp(220px,38dvh,360px);margin:0;border-radius:0}.map-hint{padding:4px 14px 18px}.sheet{position:relative;margin:-12px -16px 0;background:white;border-radius:18px 18px 0 0;padding:10px 16px 16px}.sheet h2{margin-top:10px}.sheet .station{border-width:0 0 1px;border-radius:0;margin:0}.pin.active{outline:3px solid #f3b084}
@@ -91,6 +91,19 @@
 .version-role-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.6}.version-role-table th,.version-role-table td{padding:8px 6px;text-align:left;vertical-align:top;border-bottom:1px solid #e8edf0;overflow-wrap:anywhere}.version-role-table thead{background:#fff0df;color:#824015}.version-role-table th:first-child{width:24%}.version-role-table thead th:last-child{width:25%}
 .welding-header{gap:8px}.welding-header h1{font-size:20px;text-align:center;white-space:nowrap}.welding-header button{min-height:42px;white-space:nowrap}.welding-header .welding-export{background:#a74313;color:#fff}.welding-export:disabled{opacity:.55;cursor:default}
 .welding-count{margin:14px 0 8px}.welding-empty{text-align:center;color:#526679;padding:20vh 0 8vh}.welding-device strong{overflow-wrap:anywhere}.welding-device p{margin-top:5px}.app:has(#welderManagement:not([hidden])){padding-bottom:24px;background:#f3f8fa}
+#appointmentTitle{font-size:20px;margin-right:auto;margin-left:14px}
+.appointment-tabs{display:flex;justify-content:center;gap:8px;margin:0 0 14px}
+.appointment-tabs button[aria-pressed="true"]{background:#b94a0f;color:white;font-weight:700}
+#appointmentSearch{width:100%;padding:10px 14px;border:1px solid #d5e1ea;border-radius:24px;background:#fff;color:inherit}
+#appointmentCount{margin:10px 0}
+.install-head,.install-proof{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.install-status{border-radius:999px;padding:4px 9px;font-size:13px;font-weight:700;background:#fff0dd;color:#92420d}
+.install-status.done{background:#dff3e9;color:#126247}
+.install-fields{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:13px}.install-fields dt{color:#526679}.install-fields dd{margin:0;overflow-wrap:anywhere}
+.install-proof{border-top:1px solid #e5edf3;padding-top:10px}.install-proof span{font-size:13px}
+.install-thumb{background:none;border:1px solid #d6e0e8;border-radius:7px;padding:0;cursor:zoom-in}.install-thumb img{display:block;width:78px;height:58px;object-fit:cover;border-radius:6px}
+#installationPreview img{display:block;width:100%;max-height:65vh;object-fit:contain;margin:10px 0}
+.app:has(#appointmentPage:not([hidden])){padding-bottom:24px}
 </style>
 <main class="app">
 <section id="work">
@@ -102,12 +115,12 @@
   <span class="message-window" aria-hidden="true"><span class="message-track"><span>动焊先扫码，持证再作业。</span><span>学习培训 · 可查看操作指南</span><span>设备服务 · 可查询安装站点</span><span>动焊先扫码，持证再作业。</span></span></span>
 </button>
 <section class="card identity subsidy-card" id="welderSubsidy"><div class="subsidy-copy"><strong>政府补贴</strong><p class="muted">申请「加芯赋码」</p></div><button class="action" data-note="政府补贴 · 申请安装">申请安装</button></section>
-<section class="card" id="welderTools"><h2>作业服务</h2><div class="tools"><button class="action" data-note="离线开机">离线开机</button><button class="action" data-note="开机记录">开机记录</button><button class="action" data-note="申请安装">申请安装</button></div></section>
+<section class="card" id="welderTools"><h2>作业服务</h2><div class="tools"><button class="action" data-note="离线开机">离线开机</button><button class="action" data-note="开机记录">开机记录</button><button class="action" data-note="芯片安装">芯片安装</button></div></section>
 <section class="card" id="installerTools" hidden>
   <h2>安装与维修</h2>
   <div class="tools">
     <button class="action" data-note="批量安装">批量安装</button>
-    <button class="action" data-note="预约安装">预约安装</button>
+    <button class="action" id="openAppointments">预约安装</button>
     <button class="action" data-note="安装记录">安装记录</button>
     <button class="action" data-note="设备维修">设备维修</button>
     <button class="action" data-note="维修记录">维修记录</button>
@@ -123,6 +136,7 @@
     <button class="action" data-note="预警处置">预警处置</button>
   </div>
 </section>
+<section class="card" id="adminTools" hidden><h2>重点场所管理</h2><div class="tools"><button class="action" data-note="扫码记录">扫码记录</button></div></section>
 <section class="card"><h2>学习帮助</h2><div class="tools"><button class="action" data-note="学习培训">学习培训</button><button class="action" data-note="操作指南">操作指南</button><button class="action" data-note="常见问题">常见问题</button></div></section>
 </section>
 <button class="robot-support" type="button" data-note="智能客服" aria-label="智能客服">
@@ -165,6 +179,21 @@
   <div id="weldingRows"></div>
   <div class="welding-empty" id="weldingEmpty" hidden>暂无数据</div>
 </section>
+<section id="appointmentPage" hidden>
+  <header><button class="action" id="appointmentBack" type="button">返回</button><h1 id="appointmentTitle" tabindex="-1">选择订单</h1></header>
+  <div class="appointment-tabs" role="group" aria-label="订单类型">
+    <button type="button" class="action" data-order-type="自费" aria-pressed="true">自费订单</button>
+    <button type="button" class="action" data-order-type="补贴" aria-pressed="false">补贴订单</button>
+  </div>
+  <input id="appointmentSearch" type="search" aria-label="搜索订单" placeholder="请输入订单号或涉焊单位">
+  <p class="muted" id="appointmentCount" role="status"></p>
+  <div id="appointmentList"></div>
+</section>
+<dialog id="installationPreview" aria-labelledby="installationPreviewTitle">
+  <h2 id="installationPreviewTitle">安装单预览</h2>
+  <img alt="安装单图片">
+  <form method="dialog"><button class="action">关闭</button></form>
+</dialog>
 <section id="sites" hidden>
 <div class="map-stage" id="mapStage"><div class="filters"><select id="city" aria-label="市"></select><select id="district" aria-label="区县"></select><input id="search" type="search" aria-label="搜索站点" placeholder="搜索站点名称或地址"></div>
 <div class="map" id="map" aria-label="安装站点地图"><p class="map-fallback">地图加载中，站点列表可直接查看。</p></div>
@@ -176,22 +205,27 @@
 </section>
 </section>
 </main>
-<nav class="nav" aria-label="底部导航"><button data-page="work" aria-current="page">工作台</button><button class="scan" data-note="扫码作业"><svg class="scan-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M4 12h16M9 8h6v8H9z"/></svg>扫码作业</button><button data-page="sites">站点</button></nav>
+<nav class="nav" aria-label="底部导航"><button data-page="work" aria-current="page">工作台</button><button class="scan" data-note="扫码作业"><svg class="scan-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M4 12h16M9 8h6v8H9z"/></svg><span id="scanLabel">扫码作业</span></button><button data-page="sites">站点</button></nav>
 <dialog id="notice"><h2 id="dialogTitle"></h2><p id="dialogText"></p><form method="dialog"><button class="action">关闭</button></form></dialog>
 <dialog id="versionDialog" aria-labelledby="versionTitle"><header><h2 id="versionTitle">V2.1.15 版本迭代需求</h2><form method="dialog"><button class="action" autofocus>关闭</button></form></header>
 <section><h3>1. 工作台布局优化</h3><p>保留橙色主题和头像，身份卡展示姓名、角色和所属单位。顶部以较小字号显示电焊作业、日期和星期。消息铃铛显示未读数字，安全提示并入按角色轮播的「最新公告」。</p><p>移除「当前作业」，应用入口使用彩色圆角图标与名称。政府补贴沿用绿色并提供申请安装。保留支持眨眼的蓝色机器人智能客服入口。</p></section>
-<section><h3>2. 角色切换与专属工作台</h3><p>角色选择弹框为四种角色配独立图标并标记当前角色，点击后进入对应工作台。</p><table class="version-role-table" aria-label="各角色工作台与底部菜单对照">
+<section><h3>2. 角色切换与专属工作台</h3><p>角色选择弹框为五种角色配独立图标并标记当前角色，点击后进入对应工作台。</p><table class="version-role-table" aria-label="各角色工作台与底部菜单对照">
   <thead><tr><th scope="col">角色</th><th scope="col">工作台入口</th><th scope="col">底部菜单</th></tr></thead>
   <tbody>
-    <tr><th scope="row">焊工</th><td>作业服务<br>离线开机、开机记录、申请安装</td><td>工作台、扫码作业、站点</td></tr>
+    <tr><th scope="row">焊工</th><td>作业服务<br>离线开机、开机记录、芯片安装</td><td>工作台、扫码作业、站点</td></tr>
     <tr><th scope="row">安装工</th><td>安装与维修<br>批量安装、预约安装、安装记录、设备维修、维修记录</td><td>工作台、站点</td></tr>
     <tr><th scope="row">项目负责人</th><td>单位安全管理<br>芯片安装、预约记录、焊机管理、人员管理、预警处置、政府补贴</td><td>工作台、站点</td></tr><tr><th scope="row">企业安全负责人</th><td>单位安全管理<br>芯片安装、预约记录、焊机管理、人员管理、预警处置、政府补贴</td><td>工作台、站点</td></tr>
+    <tr><th scope="row">安全管理员</th><td>重点场所管理<br>扫码记录</td><td>工作台、扫码授权、站点</td></tr>
   </tbody>
 </table>
 <p>焊工底栏的「扫码作业」使用橙色按钮并配扫码图标，识别设备后按状态提供开机或关机操作。</p><p>焊工未认证时显示「待认证」和「去认证」，通过后显示「已认证」和「查看认证」，可查看认证姓名、脱敏证件信息和有效期（如有）。三个角色均保留学习培训、操作指南和常见问题。</p></section>
 <section><h3>3. 站点地图与列表</h3><p>从底栏进入站点，支持按市、区县和关键词筛选。蓝灰地图与列表同步更新，左上角显示「安装站点（N个）」。点击橙色点位后，下方只显示该站点，点击「返回站点列表」恢复原筛选结果。</p><p>站点采用等高的左图右文布局，展示名称、所属区域、详细地址、站点状态、负责人和联系方式。</p></section>
 <section><h3>4. 个人信息与退出登录</h3><p>点击头像进入个人信息编辑，保留原有功能，仅手机号可编辑。原工作台的「退出」移至个人信息页底部，改为「退出登录」。确认后进入退出状态，取消则留在当前页。</p></section>
-<section><h3>5. 原型演示说明</h3><p>站点坐标待核实，部分照片为示意图，负责人、联系方式与未读数为演示数据。认证、扫码、安装维修、安全管理、智能客服和登录的正式流程需接入对应业务服务。</p></section></dialog>
+<section><h3>5. 安装工预约安装</h3>
+<p>安装工从工作台点击「预约安装」，进入「选择订单」页面。支持在自费订单和补贴订单之间切换，并按订单号或涉焊单位搜索。</p>
+<p>每条订单醒目标记「已完成」或「未完成」，并显示安装单的「已上传」或「未上传」状态。已上传的订单直接显示安装单照片缩略图，点击可查看大图。订单列表不显示上传入口。</p>
+</section>
+<section><h3>6. 原型演示说明</h3><p>站点坐标待核实，部分照片为示意图，负责人、联系方式与未读数为演示数据。认证、扫码、安装维修、安全管理、智能客服和登录的正式流程需接入对应业务服务。</p></section></dialog>
 <dialog id="roleDialog" aria-labelledby="roleTitle"><form method="dialog">
   <div class="role-head"><h2 id="roleTitle">请选择你的角色</h2><button class="role-close" value="cancel" aria-label="取消切换">×</button></div>
   <div class="role-options">
@@ -199,6 +233,7 @@
     <button class="role-option" value="安装工"><span class="role-symbol" style="--role-color:#bb4c10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5a5 5 0 0 0-6 6l-5 5a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-3-3z"/></svg></span><span>我是安装工</span><span class="role-state">›</span></button>
     <button class="role-option" value="企业安全负责人"><span class="role-symbol" style="--role-color:#3769aa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4 3 8 8 10 5-2 8-6 8-10V6zM8 12l3 3 5-5"/></svg></span><span>我是企业安全负责人</span><span class="role-state">›</span></button>
     <button class="role-option" value="项目负责人"><span class="role-symbol" style="--role-color:#7251a1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4 3 8 8 10 5-2 8-6 8-10V6zM8 12l3 3 5-5"/></svg></span><span>我是项目负责人</span><span class="role-state">›</span></button>
+    <button class="role-option" value="安全管理员"><span class="role-symbol" style="--role-color:#08735d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 4 3 8 8 10 5-2 8-6 8-10V6zM8 12h8m-4-4v8"/></svg></span><span>我是安全管理员</span><span class="role-state">›</span></button>
   </div>
 </form></dialog>
 <script>
@@ -309,6 +344,65 @@ byId('exportWelding').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  byId('weldingCount').textContent='已导出 '+records.length+' 条开关机记录';
 };
+const sampleInstallationSheet='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="340"><rect width="480" height="340" fill="#e8eff5"/><rect x="76" y="22" width="328" height="296" rx="8" fill="white"/><text x="240" y="79" text-anchor="middle" font-size="26" fill="#213a52">安装单（示意）</text><path d="M110 113h260m-260 36h260m-260 36h260m-260 36h260m-260 36h260M190 113v144" stroke="#bacbd8" stroke-width="2"/></svg>');
+const appointmentOrders=[
+ ['202608150853589734','202608211056461899','中盐安徽红四方股份有限公司','2026-08-24 14:00:00','皖焊系列芯片','自费',true],
+ ['202606251042309735','202606251044243415','江西厦谦建筑工程有限公司','2026-06-25 10:43:06','—','自费',false],
+ ['202604010906592018','202604010908462609','合肥红阳智能科技有限公司','2026-04-01 09:08:29','—','自费',false],
+ ['202603091353341696','202603091424511835','合肥欧仕达智能装备有限公司','2026-03-09 16:18:44','—','自费',false],
+ ['DEMO-2026112601','DEMO-INSTALL-01','补贴安装示例单位','2026-11-26 14:00:00','皖焊系列芯片','补贴',false]
+].map(([id,code,unit,time,chip,type,done])=>({id,code,unit,time,chip,type,done,photo:done?sampleInstallationSheet:''}));
+let appointmentType='自费';
+function renderAppointments(){
+ const query=byId('appointmentSearch').value.trim();
+ const matched=appointmentOrders.filter(order=>order.type===appointmentType&&[order.id,order.unit].some(value=>value.includes(query)));
+ byId('appointmentCount').textContent=matched.length?'共 '+matched.length+' 条订单（演示）':'暂无匹配订单';
+ const cards=matched.map(order=>{
+  const card=document.createElement('article');
+  card.className='card';
+  card.innerHTML='<div class="install-head"><strong></strong><span class="install-status"></span></div><dl class="install-fields"></dl><div class="install-proof"><span></span><button type="button" class="install-thumb" aria-label="查看安装单大图" hidden><img alt="安装单缩略图"></button></div>';
+  card.querySelector('strong').textContent='订单号：'+order.id;
+  const status=card.querySelector('.install-status');
+  status.textContent=order.done?'已完成':'未完成';
+  status.classList.toggle('done',order.done);
+  const fields=card.querySelector('dl');
+  for(const [label,value] of [['安装编号',order.code],['涉焊单位',order.unit],['预约安装时间',order.time],['安装芯片',order.chip]]){
+   const term=document.createElement('dt'), detail=document.createElement('dd');
+   term.textContent=label;detail.textContent=value;fields.append(term,detail);
+  }
+  const proof=card.querySelector('.install-proof');
+  proof.querySelector('span').textContent='安装单 · '+(order.photo?'已上传':'未上传');
+  const thumb=proof.querySelector('.install-thumb');
+  if(order.photo){
+   thumb.hidden=false;
+   thumb.querySelector('img').src=order.photo;
+   thumb.onclick=()=>{
+    const dialog=byId('installationPreview');
+    dialog.querySelector('img').src=order.photo;
+    dialog.showModal();
+   };
+  }
+  return card;
+ });
+ byId('appointmentList').replaceChildren(...cards);
+}
+function showAppointments(open){
+ byId('appointmentPage').hidden=!open;
+ byId('work').hidden=open;
+ mainNav.hidden=open;
+ robotSupport.hidden=open;
+ window.scrollTo(0,0);
+ if(open){renderAppointments();byId('appointmentTitle').focus();}
+ else byId('openAppointments').focus();
+}
+byId('openAppointments').onclick=()=>showAppointments(true);
+byId('appointmentBack').onclick=()=>showAppointments(false);
+byId('appointmentSearch').oninput=renderAppointments;
+document.querySelectorAll('[data-order-type]').forEach(button=>button.onclick=()=>{
+ appointmentType=button.dataset.orderType;
+ document.querySelectorAll('[data-order-type]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ renderAppointments();
+});
 const roleDialog=byId('roleDialog');
 byId('switchRole').onclick=()=>{
  roleDialog.returnValue='';
@@ -322,7 +416,7 @@ byId('switchRole').onclick=()=>{
 };
 roleDialog.addEventListener('close',()=>{
  const selected=roleDialog.returnValue;
- if(!['焊工','安装工','企业安全负责人','项目负责人'].includes(selected))return;
+ if(!['焊工','安装工','企业安全负责人','项目负责人','安全管理员'].includes(selected))return;
  byId('role').textContent=selected;
  const isWelder=selected==='焊工';
  byId('certAction').hidden=!isWelder;
@@ -332,11 +426,18 @@ roleDialog.addEventListener('close',()=>{
  const isSafetyLead=['企业安全负责人','项目负责人'].includes(selected);
  byId('safetyTools').hidden=!isSafetyLead;
  byId('welderTools').hidden=!isWelder;
- byId('welderSubsidy').hidden=isInstaller;
- document.querySelector('.nav .scan').hidden=!isWelder;
- document.querySelector('.nav').classList.toggle('installer-nav',!isWelder);
+ const isAdmin=selected==='安全管理员';
+ byId('adminTools').hidden=!isAdmin;
+ byId('welderSubsidy').hidden=isInstaller||isAdmin;
+ const scan=document.querySelector('.nav .scan');
+ scan.hidden=!(isWelder||isAdmin);
+ scan.dataset.note=isAdmin?'扫码授权':'扫码作业';
+ byId('scanLabel').textContent=scan.dataset.note;
+ document.querySelector('.nav').classList.toggle('installer-nav',scan.hidden);
  const track=document.querySelector('.message-track');
- const messages=isInstaller
+ const messages=isAdmin
+  ? ['重点场所动火作业，未经授权严禁作业。','请在作业开始前完成扫码授权','可在扫码记录中查看授权记录']
+  : isInstaller
   ? ['批量安装 · 先校验设备开关机，再登记信息','预约安装 · 查看企业预约工单','设备维修 · 可查看维修记录']
   : isSafetyLead
    ? ['安全提醒 · 请关注本单位焊机状态','预警处理 · 请及时查看并处理预警','加芯赋码 · 可通过政府补贴入口申请安装']
@@ -352,7 +453,7 @@ const installerIcons=[
  ['M14 5a4 4 0 0 0-5 5l-5 5a2 2 0 0 0 3 3l5-5a4 4 0 0 0 5-5l-3 2-2-2z','#5bcbae','#14866c'],
  ['M6 4h12v16H6z M9 8h6 M9 12h6 M9 16h4','#48baa6','#187967']
 ];
-document.querySelectorAll('#work .tools:not(#installerTools .tools):not(#safetyTools .tools) button').forEach((button,index)=>decorateTool(button,icons[index],...iconColors[index]));
+document.querySelectorAll('#work .tools:not(#installerTools .tools):not(#safetyTools .tools):not(#adminTools .tools) button').forEach((button,index)=>decorateTool(button,icons[index],...iconColors[index]));
 document.querySelectorAll('#installerTools button').forEach((button,index)=>decorateTool(button,...installerIcons[index]));
 const safetyIcons=[
  [icons[2],'#54aafa','#146ed4'],
@@ -362,6 +463,7 @@ const safetyIcons=[
  ['M12 4 3 20h18z M12 10v4 M12 17h.01','#ff8965','#ce4531']
 ];
 document.querySelectorAll('#safetyTools button').forEach((button,index)=>decorateTool(button,...safetyIcons[index]));
+decorateTool(document.querySelector('#adminTools button'),'M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M4 12h16','#54aafa','#146ed4');
 function decorateTool(button,shape,light,dark){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
@@ -420,13 +522,8 @@ function addStationBasemap(){
  map.on('zoomend',updateDetail);
  updateDetail();
 }
-let mapResourcesReady=false;
-document.addEventListener('DOMContentLoaded',()=>{
- mapResourcesReady=true;
- if(!byId('sites').hidden){initMap();render();}
-},{once:true});
 function initMap(){
- if(map||!mapResourcesReady)return;
+ if(map)return;
  if(!window.L){
   byId('map').textContent='地图组件未加载，仍可使用下方站点列表。';
   return;
@@ -523,7 +620,7 @@ document.addEventListener('click',event=>{
  if(target.dataset.note){
   const title=target.dataset.note;
   byId('dialogTitle').textContent=title;
-  byId('dialogText').textContent=title==='扫码作业'?'正式版扫码识别设备后，根据该设备状态提供开机或关机操作。原型仅展示入口。':'此入口用于原型演示，正式业务待接入。';
+  byId('dialogText').textContent=title==='扫码作业'?'正式版扫码识别设备后，根据该设备状态提供开机或关机操作。原型仅展示入口。':title==='扫码授权'?'正式版扫码后将进入重点场所动火作业授权流程。此处为原型演示。':'此入口用于原型演示，正式业务待接入。';
   byId('notice').showModal();
  }
 });
